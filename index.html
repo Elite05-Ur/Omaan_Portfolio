@@ -743,10 +743,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
-
-<!--heroooooooooo-->
-    
+ <!-- HERO SECTION START -->
 <div class="matte-noise"></div>
+<div class="hero-tech-grid-bg"></div>
+
 <div class="ambient-mesh">
     <div class="mesh-blob blob-sky"></div>
     <div class="mesh-blob blob-peach"></div>
@@ -771,43 +771,6 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
 </nav>
 
-<style>
-    @keyframes statusBlink {
-        0%, 100% { opacity: 0.4; transform: scale(0.9); }
-        50% { opacity: 1; transform: scale(1.1); }
-    }
-    
-    @media (max-width: 768px) {
-        .nav-metric-badge,
-        .status-badge-desktop,
-        .geo-matrix-desktop {
-            display: none !important;
-        }
-        /* Mobile Navbar Layout Fixed */
-        .navbar {
-            padding: 15px 20px !important;
-            position: relative !important;
-            width: 100% !important;
-            box-sizing: border-box !important;
-            background: transparent !important;
-        }
-        .nav-container {
-            display: flex !important;
-            justify-content: space-between !important;
-            align-items: center !important;
-            width: 100% !important;
-        }
-        .navbar .liquid-border-container {
-            display: block !important;
-            margin: 0 !important;
-        }
-        .btn-premium {
-            padding: 8px 18px !important;
-            font-size: 0.8rem !important;
-        }
-    }
-</style>
-
 <section class="hero-section">
     <div class="hero-grid">
         
@@ -816,7 +779,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <h1 class="main-title-block">
                 I'm Omaan Jallane<br>
                 <span class="typewriter-rigid-box">
-                    <strong style="color: black;">Build</strong>
+                    <strong style="color: #111111;">Build</strong>
                     <span class="typewriter-inner" id="typewriter-target"></span>
                 </span>
             </h1>
@@ -825,23 +788,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 I create <span>fast, secure full-stack websites</span> and powerful web applications from scratch.
             </p>
 
-           <div class="stack-row-wrapper">
-    <h3 class="stack-row-title">Core Weaponry</h3>
-    <div class="stack-flex">
-        <span class="stack-tag">HTML5 / CSS3</span>
-        <span class="stack-tag">JavaScript (ES6+)</span>
-        <span class="stack-tag">React / Next.js</span>
-        <span class="stack-tag">Bootstrap</span>
-        <span class="stack-tag">Node.js</span>
-        <span class="stack-tag">Express.js</span>
-        <span class="stack-tag">MongoDB</span>
-         <span class="stack-tag">JWT & Cookies</span>
-        <span class="stack-tag">Multer & ImageKit</span>
-         <span class="stack-tag">Git / GitHub</span>
-         <span class="stack-tag">Linux</span>
-        <span class="stack-tag">Docker / DevOps</span>
-     </div>
-</div>
+            <div class="stack-row-wrapper">
+                <h3 class="stack-row-title">Core Weaponry</h3>
+                <div class="stack-flex">
+                    <span class="stack-tag">HTML5 / CSS3</span>
+                    <span class="stack-tag">JavaScript (ES6+)</span>
+                    <span class="stack-tag">React / Next.js</span>
+                    <span class="stack-tag">Bootstrap</span>
+                    <span class="stack-tag">Node.js</span>
+                    <span class="stack-tag">Express.js</span>
+                    <span class="stack-tag">MongoDB</span>
+                    <span class="stack-tag">JWT & Cookies</span>
+                    <span class="stack-tag">Multer & ImageKit</span>
+                    <span class="stack-tag">Git / GitHub</span>
+                    <span class="stack-tag">Linux</span>
+                    <span class="stack-tag">Docker / DevOps</span>
+                </div>
+            </div>
 
             <div class="oj-main-hero-wrapper-zone" id="oj-hero-trigger-detector">
                 <a href="./image/Cv.jpg" download="Cv.jpg" target="_blank" class="oj-hero-download-btn-core">
@@ -891,80 +854,212 @@ document.addEventListener('DOMContentLoaded', () => {
 </div>
 
 <style>
-    /* DESKTOP CSS STYLES (100% Intact and Untouched) */
-    .hero-section { position: relative; padding: 80px 0; overflow: hidden; }
-    .hero-grid { display: flex; align-items: center; justify-content: space-between; max-width: 1200px; margin: 0 auto; padding: 0 20px; gap: 40px; }
-    .hero-left { flex: 1; }
-    .hero-right { flex: 1; display: flex; justify-content: center; position: relative; }
-    
-    .oj-main-hero-wrapper-zone { width: 100%; display: flex; justify-content: flex-start; align-items: center; padding: 1.5rem 0; background: transparent; box-sizing: border-box; }
-    .oj-hero-download-btn-core { position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 16px 42px; border-radius: 36px; background: #111111; border: 2px solid #0ea5e9; cursor: pointer; text-decoration: none; overflow: hidden; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1); }
+    /* --- SYSTEM BACKGROUND & CANVAS ATMOSPHERE --- */
+    .hero-tech-grid-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-image: 
+            radial-gradient(rgba(14, 165, 233, 0.08) 1px, transparent 1px);
+        background-size: 32px 32px;
+        pointer-events: none;
+        z-index: -2;
+    }
+
+    @keyframes statusBlink {
+        0%, 100% { opacity: 0.4; transform: scale(0.9); }
+        50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* --- DESKTOP HERO LAYOUT ENGINE --- */
+    .hero-section { position: relative; padding: 90px 0 60px 0; overflow: hidden; }
+    .hero-grid { display: flex; align-items: center; justify-content: space-between; max-width: 1240px; margin: 0 auto; padding: 0 24px; gap: 40px; }
+    .hero-left { flex: 1.1; }
+    .hero-right { flex: 0.9; display: flex; justify-content: center; position: relative; }
+
+    /* Typography & Tags Refinements */
+    .mini-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: #0ea5e9;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+    }
+
+    .mini-badge::before {
+        content: '';
+        width: 8px;
+        height: 2px;
+        background: #0ea5e9;
+    }
+
+    .main-title-block {
+        font-family: 'Syne', sans-serif;
+        font-size: clamp(2.4rem, 5vw, 3.8rem);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -1.5px;
+        color: #111111;
+        margin: 0 0 18px 0;
+    }
+
+    .typewriter-rigid-box {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .typewriter-inner {
+        color: #0ea5e9;
+        position: relative;
+    }
+
+    .typewriter-inner::after {
+        content: '|';
+        animation: cursorBlink 0.8s infinite;
+        color: #0ea5e9;
+        margin-left: 2px;
+    }
+
+    @keyframes cursorBlink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+    }
+
+    .hero-description {
+        font-size: 1.05rem;
+        line-height: 1.7;
+        color: #444444;
+        margin: 0 0 28px 0;
+        max-width: 540px;
+    }
+
+    .hero-description span {
+        color: #111111;
+        font-weight: 700;
+    }
+
+    /* Core Weaponry Pills Enhancement */
+    .stack-row-wrapper { margin-bottom: 32px; }
+    .stack-row-title {
+        font-size: 0.72rem;
+        font-weight: 800;
+        color: #888888;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 12px;
+    }
+
+    .stack-flex { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stack-tag {
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: #222222;
+        background: rgba(17, 17, 17, 0.03);
+        padding: 6px 14px;
+        border-radius: 4px;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        cursor: default;
+    }
+
+    .stack-tag:hover {
+        background: #111111;
+        color: #ffffff;
+        transform: translateY(-2px);
+    }
+
+    /* CTA Hydraulic Download Button */
+    .oj-main-hero-wrapper-zone { width: 100%; display: flex; justify-content: flex-start; align-items: center; padding: 0.5rem 0; }
+    .oj-hero-download-btn-core { 
+        position: relative; 
+        display: inline-flex; 
+        align-items: center; 
+        justify-content: center; 
+        padding: 16px 42px; 
+        border-radius: 50px; 
+        background: #111111; 
+        border: 1px solid #111111;
+        cursor: pointer; 
+        text-decoration: none; 
+        overflow: hidden; 
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); 
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); 
+    }
+
     .oj-hydraulic-progress-bar { position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.4), rgba(253, 186, 116, 0.4)); z-index: 1; }
-    .oj-hero-btn-text-mesh { position: relative; z-index: 3; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; font-weight: 900; color: #ffffff; letter-spacing: 2px; display: inline-flex; align-items: center; gap: 12px; }
+    .oj-hero-btn-text-mesh { position: relative; z-index: 3; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.82rem; font-weight: 800; color: #ffffff; letter-spacing: 2px; display: inline-flex; align-items: center; gap: 12px; }
     .oj-hero-arrow-vector { width: 18px; height: 18px; color: #0ea5e9; transition: transform 0.3s ease; }
-    .oj-hero-download-btn-core:hover { background: #000000; border-color: #fdba74; box-shadow: 0 15px 35px rgba(14, 165, 233, 0.3); }
+
+    .oj-hero-download-btn-core:hover { 
+        background: #000000; 
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px rgba(14, 165, 233, 0.25); 
+    }
     .oj-hero-download-btn-core:hover .oj-hydraulic-progress-bar { animation: ojFluidRun 1.6s infinite linear; }
     .oj-hero-download-btn-core:hover .oj-hero-arrow-vector { color: #25D366; animation: ojArrowBounce 0.8s infinite ease-in-out; }
+
     @keyframes ojFluidRun { 0% { left: -100%; } 100% { left: 100%; } }
     @keyframes ojArrowBounce { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
 
+    /* Sticky Floating Node System */
     .oj-isolated-sticky-sidebar-dock { position: fixed; bottom: 40px; right: 40px; display: flex; flex-direction: column; gap: 16px; z-index: 99999999; pointer-events: none; box-sizing: border-box; }
-    .oj-cyber-node-capsule { position: relative; width: 56px; height: 56px; max-width: 56px; max-height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 12px 28px rgba(0,0,0,0.45); cursor: pointer; pointer-events: auto; box-sizing: border-box; overflow: hidden; }
-    .oj-node-svg-lock { width: 22px; height: 22px; max-width: 22px; max-height: 22px; z-index: 5; display: block; transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1); }
-    .oj-cv-node-modifier { background: #111111; border: 2px solid #0ea5e9; color: #0ea5e9; opacity: 0; visibility: hidden; transform: translate(-180px, -220px) scale(0.2) rotate(-90deg); transition: all 0.85s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    .oj-cyber-node-capsule { position: relative; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 12px 28px rgba(0,0,0,0.25); cursor: pointer; pointer-events: auto; overflow: hidden; }
+    .oj-node-svg-lock { width: 22px; height: 22px; z-index: 5; display: block; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    .oj-cv-node-modifier { background: #111111; color: #0ea5e9; opacity: 0; visibility: hidden; transform: translate(-180px, -220px) scale(0.2) rotate(-90deg); transition: all 0.85s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
     .oj-cv-node-modifier.oj-fly-active-trigger { visibility: visible; opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
-    .oj-whatsapp-node-modifier { background: rgba(18, 18, 18, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 2px solid rgba(37, 211, 102, 0.35); color: #ffffff; opacity: 1; transform: scale(1); transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.4s ease; }
-    .oj-green-neon-glow { color: #25D366; filter: drop-shadow(0 0 6px rgba(37, 211, 102, 0.8)); }
+    .oj-whatsapp-node-modifier { background: rgba(18, 18, 18, 0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #ffffff; opacity: 1; transform: scale(1); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    .oj-green-neon-glow { color: #25D366; filter: drop-shadow(0 0 6px rgba(37, 211, 102, 0.6)); }
     .oj-whatsapp-radar-ping { position: absolute; inset: -2px; border: 2px solid #25D366; border-radius: 50%; opacity: 0; z-index: 1; }
     .oj-cyber-node-capsule:hover { transform: scale(1.12) translateY(-4px); }
-    .oj-whatsapp-node-modifier:hover { border-color: #25D366; }
     .oj-whatsapp-node-modifier:hover .oj-whatsapp-radar-ping { animation: ojCyberPingLoop 2s infinite cubic-bezier(0.16, 1, 0.3, 1); }
     .oj-whatsapp-node-modifier:hover .oj-delayed-ping { animation-delay: 1s; }
     .oj-node-pulse-mesh { position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #0ea5e9; opacity: 0; }
     .oj-cv-node-modifier:hover .oj-node-pulse-mesh { animation: ojPulseShock 1.3s infinite ease-out; }
     .oj-cv-node-modifier:hover .oj-node-svg-lock { color: #25D366; animation: ojArrowBounce 0.8s infinite ease-in-out; }
-    .oj-whatsapp-node-modifier:hover .oj-node-svg-lock { transform: rotate(15deg) scale(1.05); }
 
-    /* MOBILE ENGINE FIXES (Targeted Responsive Settings) */
+    /* --- MOBILE RESPONSIVE ADAPTABILITY --- */
     @media (max-width: 768px) {
-        .hero-section {
-            padding: 10px 0 !important;
-        }
-        .hero-grid {
-            display: flex !important;
-            flex-direction: column !important; /* Forces layout stacked stream */
-            padding: 0 24px !important;
-            gap: 20px !important;
-        }
+        .nav-metric-badge,
+        .status-badge-desktop,
+        .geo-matrix-desktop { display: none !important; }
 
-        /* 1. IMAGE CONTAINER BOX POSITIONED TOP RIGHT */
+        .navbar { padding: 15px 20px !important; position: relative !important; width: 100% !important; box-sizing: border-box !important; background: transparent !important; }
+        .nav-container { display: flex !important; justify-content: space-between !important; align-items: center !important; width: 100% !important; }
+        .navbar .liquid-border-container { display: block !important; margin: 0 !important; }
+        .btn-premium { padding: 8px 18px !important; font-size: 0.8rem !important; }
+
+        .hero-section { padding: 10px 0 !important; }
+        .hero-grid { display: flex !important; flex-direction: column !important; padding: 0 20px !important; gap: 20px !important; }
+
+        /* Image Frame Positioned Top-Right */
         .hero-right {
-            order: 1 !important; /* Moves section to the absolute top */
+            order: 1 !important;
             width: 100% !important;
             display: flex !important;
-            justify-content: flex-end !important; /* Aligns arch frame on screen right boundary */
+            justify-content: flex-end !important;
             margin: 0 0 10px 0 !important;
         }
 
-        /* Clean Emma UI Inspired Parabolic Geometric Arch Frame Shape */
         .frame-visual-box {
-            width: 240px !important;
-            height: 240px !important;
-            max-width: 240px !important;
-            max-height: 240px !important;
-            border-radius: 0px 0px 0px 120px !important; /* Mathematical smooth arc curve on bottom-left corner */
+            width: 220px !important;
+            height: 220px !important;
+            max-width: 220px !important;
+            max-height: 220px !important;
+            border-radius: 0px 0px 0px 110px !important;
             overflow: hidden !important;
             border: none !important;
-            box-shadow: 0 12px 32px rgba(0,0,0,0.06) !important;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08) !important;
             position: relative !important;
             transform: none !important;
         }
 
-        /* Strip problematic background vector lines/bubbles crushing layout on smart displays */
-        .orbiting-circle-track, 
-        .floating-glass-bubble {
-            display: none !important;
-        }
+        .orbiting-circle-track, .floating-glass-bubble { display: none !important; }
 
         .img-mask-layer, .portrait-img {
             width: 100% !important;
@@ -973,68 +1068,28 @@ document.addEventListener('DOMContentLoaded', () => {
             border-radius: 0 !important;
         }
 
-        /* 2. TEXT TYPOGRAPHY BOX STACKED DIRECTLY BELOW IMAGE ARCH */
+        /* Typography Stacked Directly Below */
         .hero-left {
-            order: 2 !important; /* Places details section safely right beneath the profile image */
+            order: 2 !important;
             width: 100% !important;
             display: flex !important;
             flex-direction: column !important;
-            align-items: flex-start !important; /* Guarantees pure left alignment constraint */
+            align-items: flex-start !important;
             text-align: left !important;
         }
 
-        .mini-badge {
-            margin: 0 0 8px 0 !important;
-            align-self: flex-start !important;
-        }
-
-        .main-title-block {
-            font-size: 2.2rem !important;
-            line-height: 1.25 !important;
-            text-align: left !important;
-            margin: 5px 0 15px 0 !important;
-        }
+        .mini-badge { margin: 0 0 8px 0 !important; align-self: flex-start !important; }
+        .main-title-block { font-size: 2.2rem !important; line-height: 1.2 !important; text-align: left !important; margin: 4px 0 14px 0 !important; }
+        .typewriter-rigid-box { display: inline-flex !important; justify-content: flex-start !important; width: auto !important; }
+        .hero-description { font-size: 0.95rem !important; line-height: 1.6 !important; text-align: left !important; margin: 0 0 22px 0 !important; }
         
-        .typewriter-rigid-box {
-            display: inline-flex !important;
-            justify-content: flex-start !important;
-            width: auto !important;
-        }
+        .stack-row-wrapper { width: 100% !important; text-align: left !important; }
+        .stack-row-title { text-align: left !important; margin-bottom: 10px !important; }
+        .stack-flex { justify-content: flex-start !important; gap: 8px !important; }
 
-        .hero-description {
-            font-size: 0.95rem !important;
-            line-height: 1.6 !important;
-            text-align: left !important;
-            margin: 0 0 25px 0 !important;
-        }
+        .oj-main-hero-wrapper-zone { justify-content: flex-start !important; width: 100% !important; padding: 10px 0 0 0 !important; }
+        .oj-hero-download-btn-core { width: 100% !important; box-sizing: border-box !important; }
 
-        .stack-row-wrapper {
-            width: 100% !important;
-            text-align: left !important;
-        }
-        
-        .stack-row-title {
-            text-align: left !important;
-            margin-bottom: 10px !important;
-        }
-
-        .stack-flex {
-            justify-content: flex-start !important;
-            gap: 8px !important;
-        }
-
-        .oj-main-hero-wrapper-zone {
-            justify-content: flex-start !important;
-            width: 100% !important;
-            padding: 15px 0 0 0 !important;
-        }
-
-        .oj-hero-download-btn-core {
-            width: 100% !important; /* Linear horizontal button expansion matching text grid width */
-            box-sizing: border-box !important;
-        }
-
-        /* Floating Utilities adjustments for Handheld layout viewports */
         .oj-isolated-sticky-sidebar-dock { bottom: 20px !important; right: 20px !important; gap: 12px !important; }
         .oj-cyber-node-capsule { width: 48px !important; height: 48px !important; }
         .oj-node-svg-lock { width: 18px !important; height: 18px !important; }
@@ -1091,25 +1146,326 @@ document.addEventListener('DOMContentLoaded', () => {
     targetScrollObserver.observe(trackingZone);
 });
 </script>
+<!-- HERO SECTION END -->
 
 
 
 
 
+<!-- MERN SKILLS SECTION START -->
+<section class="mern-shiny-section">
+    <!-- Dynamic Ambient Background Glow Overlay -->
+    <div class="ambient-glow" id="ambientGlow"></div>
 
+    <div class="mern-main-wrapper" id="mernWrapper">
 
+        <!-- M - MONGODB CARD -->
+        <div class="letter-card" data-tech="mongo">
+            <h1 class="shiny-text m-glow">M</h1>
+            <div class="skills-orbit">
+                <span class="orbit-badge b-mongo">MongoDB</span>
+                <span class="orbit-badge b-mongo">Mongoose</span>
+                <span class="orbit-badge b-mongo">CRUD Ops</span>
+                <span class="orbit-badge b-mongo">Validation</span>
+            </div>
+        </div>
 
+        <!-- E - EXPRESS CARD -->
+        <div class="letter-card" data-tech="express">
+            <h1 class="shiny-text e-glow">E</h1>
+            <div class="skills-orbit">
+                <span class="orbit-badge b-express">Express.js</span>
+                <span class="orbit-badge b-express">REST APIs</span>
+                <span class="orbit-badge b-express">JWT & Cookies</span>
+                <span class="orbit-badge b-express">Authentication</span>
+            </div>
+        </div>
 
+        <!-- R - REACT CARD -->
+        <div class="letter-card" data-tech="react">
+            <h1 class="shiny-text r-glow">R</h1>
+            <div class="skills-orbit">
+                <span class="orbit-badge b-react">React</span>
+                <span class="orbit-badge b-react">HTML5 & CSS3</span>
+                <span class="orbit-badge b-react">JavaScript</span>
+                <span class="orbit-badge b-react">Jest Testing</span>
+            </div>
+        </div>
 
+        <!-- N - NODE CARD -->
+        <div class="letter-card" data-tech="node">
+            <h1 class="shiny-text n-glow">N</h1>
+            <div class="skills-orbit">
+                <span class="orbit-badge b-node">Node.js</span>
+                <span class="orbit-badge b-node">Multer & ImageKit</span>
+                <span class="orbit-badge b-node">Git & GitHub</span>
+                <span class="orbit-badge b-node">Vercel Deploy</span>
+            </div>
+        </div>
 
+    </div>
 
+    <style>
+        /* Section inherits parent website background */
+        .mern-shiny-section {
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            box-sizing: border-box;
+            overflow: hidden;
+            background: transparent;
+            font-family: var(--font-body, inherit);
+        }
 
+        /* Ambient Dynamic Glow - Uses Opacity for GPU Acceleration */
+        .ambient-glow {
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0;
+            will-change: transform, opacity;
+            transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+            pointer-events: none;
+            z-index: 1;
+        }
 
+        /* Container Layout */
+        .mern-main-wrapper {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+            width: 100%;
+            max-width: 1100px;
+        }
 
+        /* Individual Card for Letters */
+        .letter-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 160px;
+            height: 200px;
+            cursor: pointer;
+            user-select: none;
+            will-change: transform, opacity;
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease;
+        }
 
+        /* Shiny Gradient Typography */
+        .shiny-text {
+            font-family: var(--font-display, inherit);
+            font-size: clamp(8rem, 14vw, 13rem);
+font-weight: 900;
+            line-height: 1;
+            margin: 0;
+            position: relative;
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            will-change: background-position;
+            animation: textShimmer 4s linear infinite;
+        }
 
+        @keyframes textShimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
 
+        /* Performance Optimized Glow Colors */
+        .m-glow {
+            background-image: linear-gradient(120deg, #10aa52 0%, #a2ffc6 30%, #085227 70%, #10aa52 100%);
+        }
 
+        .e-glow {
+            background-image: linear-gradient(120deg, #2d3748 0%, #cbd5e1 30%, #111111 70%, #2d3748 100%);
+        }
+
+        .r-glow {
+            background-image: linear-gradient(120deg, #00d8ff 0%, #d4f8ff 30%, #006680 70%, #00d8ff 100%);
+        }
+
+        .n-glow {
+            background-image: linear-gradient(120deg, #5fa04e 0%, #cbf5c4 30%, #2a4d23 70%, #5fa04e 100%);
+        }
+
+        /* Orbit Badges Layout */
+        .skills-orbit {
+            position: absolute;
+            inset: -30px;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .orbit-badge {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            padding: 7px 14px;
+            border-radius: 30px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #111111;
+            white-space: nowrap;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            opacity: 0;
+            transform: scale(0.6) translateY(10px);
+            will-change: transform, opacity;
+            transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.35s ease;
+        }
+
+        /* Orbit Badge Positioning on Active Card */
+        .letter-card.is-active .orbit-badge:nth-child(1) { top: -25px; transform: scale(1) translateY(0); transition-delay: 0.03s; }
+        .letter-card.is-active .orbit-badge:nth-child(2) { right: -55px; top: 25%; transform: scale(1) translateY(0); transition-delay: 0.07s; }
+        .letter-card.is-active .orbit-badge:nth-child(3) { bottom: -25px; transform: scale(1) translateY(0); transition-delay: 0.11s; }
+        .letter-card.is-active .orbit-badge:nth-child(4) { left: -55px; top: 25%; transform: scale(1) translateY(0); transition-delay: 0.15s; }
+
+        .letter-card.is-active .orbit-badge {
+            opacity: 1;
+            animation: badgeFloat 3.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes badgeFloat {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-6px); }
+        }
+
+        /* Tech Palette Accents */
+        .b-mongo { border-color: rgba(16, 170, 82, 0.4); color: #09612e; }
+        .b-express { border-color: rgba(45, 55, 72, 0.4); color: #1a202c; }
+        .b-react { border-color: rgba(0, 216, 255, 0.5); color: #007287; }
+        .b-node { border-color: rgba(95, 160, 78, 0.4); color: #325729; }
+
+        /* Card Scale State */
+        .letter-card.is-active {
+            transform: scale(1.12) translateY(-4px);
+            z-index: 10;
+        }
+
+        /* Background Dim & Blur Effect on Unselected Cards */
+        .mern-main-wrapper.has-active .letter-card:not(.is-active) {
+            opacity: 0.2;
+            transform: scale(0.9);
+            pointer-events: none;
+        }
+
+        /* Mobile Layout Optimisation */
+        @media (max-width: 768px) {
+            .mern-main-wrapper {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .letter-card {
+                width: 100%;
+                height: auto;
+            }
+
+            .shiny-text {
+                font-size: 5.5rem;
+            }
+
+            .skills-orbit {
+                position: relative;
+                inset: auto;
+                flex-wrap: wrap;
+                gap: 8px;
+                margin-top: 10px;
+                max-width: 90vw;
+            }
+
+            .orbit-badge {
+                position: relative !important;
+                top: auto !important;
+                bottom: auto !important;
+                left: auto !important;
+                right: auto !important;
+                transform: none !important;
+                opacity: 0.4;
+                animation: none !important;
+                font-size: 0.75rem;
+                padding: 5px 12px;
+            }
+
+            .letter-card.is-active .orbit-badge {
+                opacity: 1;
+                transform: scale(1) !important;
+            }
+
+            .mern-main-wrapper.has-active .letter-card:not(.is-active) {
+                opacity: 0.25;
+            }
+        }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const letterCards = document.querySelectorAll('.letter-card');
+            const mernWrapper = document.getElementById('mernWrapper');
+            const ambientGlow = document.getElementById('ambientGlow');
+
+            const glowColors = {
+                mongo: 'rgba(16, 170, 82, 0.35)',
+                express: 'rgba(45, 55, 72, 0.25)',
+                react: 'rgba(0, 216, 255, 0.35)',
+                node: 'rgba(95, 160, 78, 0.35)'
+            };
+
+            function activateCard(card) {
+                letterCards.forEach(c => c.classList.remove('is-active'));
+                card.classList.add('is-active');
+                mernWrapper.classList.add('has-active');
+
+                const tech = card.getAttribute('data-tech');
+                if (glowColors[tech]) {
+                    ambientGlow.style.backgroundColor = glowColors[tech];
+                    ambientGlow.style.opacity = '1';
+                }
+            }
+
+            function deactivateAll() {
+                letterCards.forEach(c => c.classList.remove('is-active'));
+                mernWrapper.classList.remove('has-active');
+                ambientGlow.style.opacity = '0';
+            }
+
+            letterCards.forEach(card => {
+                card.addEventListener('mouseenter', () => activateCard(card));
+                card.addEventListener('mouseleave', () => deactivateAll());
+
+                card.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (card.classList.contains('is-active')) {
+                        deactivateAll();
+                    } else {
+                        activateCard(card);
+                    }
+                });
+            });
+
+            document.addEventListener('click', () => deactivateAll());
+        });
+    </script>
+</section>
+<!-- MERN SKILLS SECTION END -->
+
+ 
+
+ 
 
 
 
@@ -1530,6 +1886,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <!--projecttttttttt-->
 
 
+
 <section class="projects-blueprint-section">
     
     <div class="blueprint-header">
@@ -1539,6 +1896,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
     <div class="projects-bento-grid">
         
+        <div class="bento-project-card card-size-standard preset-visible">
+            <div class="project-image-canvas">
+                <div class="canvas-overlay-shimmer"></div>
+                <img src="./image/spotify.png" alt="HM Aesthetics">
+            </div>
+            <div class="project-meta-content">
+                <div class="project-tag-pill">Practice Project</div>
+                <h3 class="project-card-title">SPOTIFY</h3>
+                <p class="project-card-desc">Built a backend-focused music streaming platform featuring dual-role access (User and Artist) with secure song upload functionality, playlist management, and optimized audio streaming workflows.</p>
+                <a href="https://github.com/Elite05-Ur/Spotify-Backend" target="_blank" class="project-action-anchor">
+                    <span>CODE ON GITHUB</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="bento-project-card card-size-wide preset-visible">
+            <div class="project-image-canvas">
+                <div class="canvas-overlay-shimmer"></div>
+                <img src="./image/hms.png" alt="Hospital Management System">
+            </div>
+            <div class="project-meta-content">
+                <div class="project-tag-pill">FULL STACK APPLICATION</div>
+                <h3 class="project-card-title">Hospital Management System</h3>
+                <p class="project-card-desc">Developed a low-latency medical platform featuring role-based access control (Admin, Doctor, Patient) and streamlined appointment booking workflows to optimize healthcare data accessibility.</p>
+                <a href="https://hms-cms-frontend.onrender.com/login" target="_blank" class="project-action-anchor">
+                    <span>Launch Station</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+            </div>
+        </div>
+
         <div class="bento-project-card card-size-wide preset-visible">
             <div class="project-image-canvas">
                 <div class="canvas-overlay-shimmer"></div>
@@ -1903,7 +2292,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     <div class="logosphere-header">
         <span class="logosphere-subtitle"></span>
-        <h2 class="logosphere-title">Trusted Partner Ecosystem</h2>
+        <h2 class="logosphere-title">Trusted Clients</h2>
     </div>
 
     <div class="logosphere-slider-wrapper">
@@ -1941,6 +2330,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 <a href="https://www.roohrehabilitationcenter.com/" target="_blank" class="logosphere-anchor-node">
                     <img src="./image/logos/rooh.webp" alt="Rooh Rehab">
                     <span class="logosphere-node-txt">Rooh Rehab</span>
+                </a>
+
+                <a href="https://www.zylowalls.com/" target="_blank" class="logosphere-anchor-node">
+                    <img src="./image/logos/zylowalls.webp" alt="Zylowalls">
+                    <span class="logosphere-node-txt">Zylo Walls</span>
                 </a>
 
                 <a href="https://sakoonrehab.com/" target="_blank" class="logosphere-anchor-node">
@@ -2534,11 +2928,17 @@ document.addEventListener('DOMContentLoaded', () => {
     runtimeTicker();
 });
 </script>
-<!--CTAA-->
 
+
+
+
+ <!-- ENHANCED QUANTUM CTA SECTION START -->
 <section class="quantum-magic-cta-envelope" id="CTA">
     <div class="neon-glass-concentric-card">
         
+        <!-- Animated Border Sweep Beam -->
+        <div class="border-glow-beam"></div>
+
         <div class="magic-cta-content-core">
             
             <div class="magic-radar-status">
@@ -2549,25 +2949,22 @@ document.addEventListener('DOMContentLoaded', () => {
             <h2 class="magic-cta-title">Let's Get In Touch.</h2>
             
             <div class="magic-metadata-channels-dock">
-                
                 <a href="mailto:omaanjallani5530@gmail.com" class="magic-channel-strip" aria-label="Send Email">
                     <div class="magic-strip-icon">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                     </div>
                     <span class="magic-strip-val">omaanjallani5530@gmail.com</span>
                 </a>
 
                 <a href="tel:+923265167490" class="magic-channel-strip" aria-label="Call Direct">
                     <div class="magic-strip-icon">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                     </div>
                     <span class="magic-strip-val">Direct Call: +92 326 5167490</span>
                 </a>
-
             </div>
             
             <div class="magic-actions-platform">
-                
                 <a href="https://wa.me/923265167490" target="_blank" class="high-converting-whatsapp-btn" aria-label="Chat on WhatsApp">
                     <div class="whatsapp-pulse-ring"></div>
                     <svg class="wa-magic-svg" viewBox="0 0 24 24" fill="currentColor">
@@ -2581,7 +2978,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     <span>Call Voice Node</span>
                     <div class="magic-3d-orb text-orb"></div>
                 </a>
-
             </div>
         </div>
 
@@ -2593,259 +2989,338 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
 
     </div>
+
+    <style>
+        .quantum-magic-cta-envelope {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 1.5rem;
+            font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+            box-sizing: border-box;
+        }
+
+        /* High-Contrast Glass Carrier */
+        .neon-glass-concentric-card {
+            position: relative;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(20px) saturate(160%);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 28px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            padding: 4rem 3.5rem;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+
+        .neon-glass-concentric-card:hover {
+            border-color: rgba(14, 165, 233, 0.5);
+            box-shadow: 0 35px 90px rgba(14, 165, 233, 0.15);
+            transform: translateY(-3px);
+        }
+
+        /* Glowing Border Beam Sweep */
+        .border-glow-beam {
+            position: absolute;
+            inset: -2px;
+            border-radius: 30px;
+            background: linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.4), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .neon-glass-concentric-card:hover .border-glow-beam {
+            opacity: 1;
+            animation: beamRotate 3s linear infinite;
+        }
+
+        @keyframes beamRotate {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Content Core */
+        .magic-cta-content-core {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        /* Radar Status Pill */
+        .magic-radar-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            width: max-content;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .magic-radar-ping {
+            width: 7px;
+            height: 7px;
+            background: #25D366;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .magic-radar-ping::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: #25D366;
+            border-radius: 50%;
+            animation: activeRadarRing 1.8s infinite ease-out;
+        }
+
+        /* High Visibility Title */
+        .magic-cta-title {
+            font-family: var(--font-display, 'Syne', sans-serif);
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0;
+            letter-spacing: -1px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        /* Channels Dock */
+        .magic-metadata-channels-dock {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .magic-channel-strip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.85rem;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.98rem;
+            font-weight: 600;
+            width: max-content;
+            max-width: 100%;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .magic-strip-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: rgba(14, 165, 233, 0.15);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #38bdf8;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .magic-strip-val {
+            word-break: break-all;
+            opacity: 0.95;
+        }
+
+        .magic-channel-strip:hover {
+            transform: translateX(5px);
+            color: #38bdf8;
+        }
+
+        .magic-channel-strip:hover .magic-strip-icon {
+            background: #0ea5e9;
+            color: #ffffff;
+            border-color: #0ea5e9;
+        }
+
+        /* Actions Ecosystem */
+        .magic-actions-platform {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .high-converting-whatsapp-btn {
+            position: relative;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.85rem 1.5rem;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.85rem;
+            font-size: 0.88rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+        }
+
+        .wa-magic-svg {
+            width: 18px;
+            height: 18px;
+            fill: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .whatsapp-pulse-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50px;
+            border: 2px solid #25D366;
+            pointer-events: none;
+            opacity: 0;
+            animation: waButtonPulse 2s infinite ease-out;
+        }
+
+        .high-converting-whatsapp-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 16px 35px rgba(37, 211, 102, 0.5);
+        }
+
+        .magic-dark-toggle {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.85rem 1.5rem;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.85rem;
+            font-size: 0.88rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .magic-dark-toggle:hover {
+            transform: translateY(-3px) scale(1.02);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .magic-3d-orb {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #ffffff 0%, #25D366 100%);
+            box-shadow: 0 0 8px rgba(37, 211, 102, 0.8);
+            flex-shrink: 0;
+        }
+
+        .text-orb {
+            background: radial-gradient(circle at 35% 35%, #ffffff 0%, #38bdf8 100%);
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+        }
+
+        /* Ambient Wave Animations */
+        .magic-concentric-live-field {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .live-pulse-arc {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(14, 165, 233, 0.12);
+            top: 50%;
+            left: 85%;
+            transform: translate(-50%, -50%);
+            will-change: transform, opacity;
+            animation: infiniteLiquidWave 6s infinite ease-in-out;
+        }
+
+        .level-alpha { width: 150px; height: 150px; animation-delay: 0s; }
+        .level-beta  { width: 300px; height: 300px; animation-delay: 1.5s; }
+        .level-gamma { width: 480px; height: 480px; animation-delay: 3s; }
+        .level-delta { width: 680px; height: 680px; animation-delay: 4.5s; }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .neon-glass-concentric-card {
+                grid-template-columns: 1fr;
+                padding: 3rem 2rem;
+            }
+            .live-pulse-arc {
+                left: 50%;
+                top: 80%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .quantum-magic-cta-envelope {
+                padding: 0 0.75rem;
+                margin: 2.5rem auto;
+            }
+            .neon-glass-concentric-card {
+                padding: 2.25rem 1.25rem;
+                border-radius: 20px;
+            }
+            .magic-cta-title {
+                font-size: 1.85rem;
+            }
+            .magic-channel-strip {
+                width: 100%;
+                font-size: 0.88rem;
+            }
+            .magic-actions-platform {
+                flex-direction: column;
+                width: 100%;
+            }
+            .high-converting-whatsapp-btn, .magic-dark-toggle {
+                width: 100%;
+                justify-content: center;
+                box-sizing: border-box;
+            }
+        }
+
+        @keyframes activeRadarRing {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(2.6); opacity: 0; }
+        }
+
+        @keyframes waButtonPulse {
+            0% { transform: scale(1); opacity: 0.6; }
+            100% { transform: scale(1.1, 1.25); opacity: 0; }
+        }
+
+        @keyframes infiniteLiquidWave {
+            0% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.2; }
+            50% { opacity: 0.6; }
+            100% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.2; }
+        }
+    </style>
 </section>
+<!-- ENHANCED QUANTUM CTA SECTION END -->
 
-<style>
-    .quantum-magic-cta-envelope {
-        max-width: 1200px;
-        margin: 5rem auto;
-        padding: 0 2rem;
-        font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-
-    /* --- THE NEON GLOW GLASS CARRIER --- */
-    .neon-glass-concentric-card {
-        background: rgba(184, 172, 172, 0.256);
-        backdrop-filter: blur(30px) saturate(140%);
-        -webkit-backdrop-filter: blur(30px) saturate(140%);
-        /* Crisp elegant glowing border initialized */
-        border: 1.5px solid rgba(255, 255, 255, 0.09); 
-        border-radius: 32px;
-        position: relative;
-        overflow: hidden;
-        display: grid;
-        grid-template-columns: 1.25fr 0.75fr;
-        align-items: center;
-        padding: 5rem 4rem;
-        box-shadow: 0 40px 100px rgba(0, 0, 0, 0.15);
-        transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    /* Smooth Border Magic Glow Trigger on Hover */
-    .neon-glass-concentric-card:hover {
-        border-color: rgba(14, 165, 233, 0.45); /* High-end subtle blue border reveal */
-        box-shadow: 0 40px 120px rgba(14, 165, 233, 0.06), inset 0 0 20px rgba(14, 165, 233, 0.03);
-        transform: translateY(-3px);
-    }
-
-    /* --- LEFT SIDE HIGH CONTRAST STRUCTURAL BLOCKS --- */
-    .magic-cta-content-core {
-        position: relative;
-        z-index: 10;
-        display: flex;
-        flex-direction: column;
-        gap: 1.5rem;
-    }
-
-    /* Radar Mini System Badge */
-    .magic-radar-status {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.6rem;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(171, 170, 170, 0.51);
-        color: #FFFFFF; /* High intensity visibility lock */
-        padding: 0.4rem 1.1rem;
-        border-radius: 50px;
-        width: max-content;
-        font-size: 0.7rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-    }
-    .magic-radar-ping {
-        width: 6px; height: 6px; background: #25D366; border-radius: 50%;
-        position: relative;
-    }
-    .magic-radar-ping::after {
-        content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-        background: #25D366; border-radius: 50%;
-        animation: activeRadarRing 1.8s infinite ease-in-out;
-    }
-    .magic-radar-txt { opacity: 0.95; }
-
-    /* Heading Text Style */
-    .magic-cta-title {
-        font-family: 'Syne', sans-serif;
-        font-size: clamp(2.4rem, 4.5vw, 3.5rem);
-        font-weight: 800;
-        color: #FFFFFF; /* Ultra crystal visibility */
-        margin: 0;
-        letter-spacing: -1.5px;
-        text-transform: uppercase;
-    }
-
-    /* GET IN TOUCH HIGHLY VISIBLE CHANNEL DOCK */
-    .magic-metadata-channels-dock {
-        display: flex;
-        flex-direction: column;
-        gap: 0.9rem;
-        margin-bottom: 0.6rem;
-    }
-
-    .magic-channel-strip {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.9rem;
-        color: #FFFFFF; /* Locked to pure bright white for extreme contrast */
-        text-decoration: none;
-        font-size: 1rem;
-        font-weight: 700;
-        width: max-content;
-        transition: transform 0.3s ease, color 0.3s;
-    }
-    
-    .magic-strip-icon {
-        width: 28px; height: 28px;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        display: flex; align-items: center; justify-content: center;
-        color: #0ea5e9; /* Elegant neon accent icon */
-        transition: background 0.3s, color 0.3s;
-    }
-
-    .magic-strip-val { opacity: 0.9; position: relative; }
-    
-    /* Interactive hovers for directories links */
-    .magic-channel-strip:hover { transform: translateX(4px); }
-    .magic-channel-strip:hover .magic-strip-icon { background: #00aeff; color: #901f1f; }
-
-    /* --- THE ACTIONS ECOSYSTEM --- */
-    .magic-actions-platform {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1.2rem;
-    }
-
-    /* UNMISSABLE HIGH-CONVERTING WHATSAPP BRAND BUTTON BUTTON */
-    .high-converting-whatsapp-btn {
-        position: relative;
-        background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); /* Real brand representation */
-        color: #FFFFFF;
-        text-decoration: none;
-        padding: 0.9rem 1.6rem;
-        border-radius: 60px;
-        display: inline-flex;
-        align-items: center;
-        gap: 1.8rem;
-        font-size: 0.9rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        box-shadow: 0 12px 30px rgba(37, 211, 102, 0.3);
-        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s;
-    }
-
-    .wa-magic-svg { width: 18px; height: 18px; fill: #FFFFFF; }
-
-    /* Floating Green Ripple Ring surrounding the button */
-    .whatsapp-pulse-ring {
-        position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-        border-radius: 60px; border: 2px solid #25D366;
-        pointer-events: none; opacity: 0;
-        animation: waButtonPulse 2.2s infinite ease-in-out;
-    }
-
-    .high-converting-whatsapp-btn:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 20px 45px rgba(37, 211, 102, 0.55);
-    }
-
-    /* SECONDARY SYSTEM VOICE CALL TRIGGER BUTTON */
-    .magic-dark-toggle {
-        background: #000000;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        color: #FFFFFF;
-        text-decoration: none;
-        padding: 0.9rem 1.6rem;
-        border-radius: 60px;
-        display: inline-flex;
-        align-items: center;
-        gap: 1.8rem;
-        font-size: 0.9rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s, border-color 0.3s;
-    }
-
-    .magic-dark-toggle:hover {
-        transform: translateY(-4px);
-        border-color: rgba(255, 255, 255, 0.3);
-        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
-    }
-
-    /* 3D Glass Metallic Specular Orbs */
-    .magic-3d-orb {
-        width: 16px; height: 16px; border-radius: 50%;
-        background: radial-gradient(circle at 35% 35%, #ffffff 0%, #a3a3a3 39%, #333333 80%, #171717 100%);
-        box-shadow: inset -1px -1px 3px rgba(0,0,0,0.6), 1px 3px 5px rgba(0,0,0,0.5);
-    }
-    .text-orb { background: radial-gradient(circle at 35% 35%, #ffffff 0%, #737373 40%, #171717 90%); }
-
-    /* --- RIGHT SIDE: INFINITE LIVE LIQUID CONCENTRIC WAVES --- */
-    .magic-concentric-live-field {
-        position: absolute;
-        top: 0; right: 0; width: 100%; height: 100%;
-        pointer-events: none; z-index: 1;
-    }
-
-    .live-pulse-arc {
-        position: absolute;
-        border-radius: 50%;
-        border: 1.5px solid rgba(255, 255, 255, 0.035);
-        top: 50%; left: 88%; /* Converges cleanly on right side spatial area */
-        transform: translate(-50%, -50%) scale(1);
-        transform-origin: center center;
-        /* Infinite fluid scaling looping animation matrix */
-        animation: infiniteLiquidWave 6s infinite linear;
-        will-change: transform, opacity;
-    }
-
-    /* Offset staging delay system for staggered fluid movement waves */
-    .level-alpha { width: 160px; height: 160px; border-color: rgba(255, 255, 255, 0.08); animation-delay: 0s; }
-    .level-beta  { width: 320px; height: 320px; border-color: rgba(255, 255, 255, 0.05); animation-delay: 1.5s; }
-    .level-gamma { width: 500px; height: 500px; animation-delay: 3s; }
-    .level-delta { width: 720px; height: 720px; animation-delay: 4.5s; }
-
-    /* Interactive tracking response speed acceleration on hover */
-    .neon-glass-concentric-card:hover .live-pulse-arc {
-        border-color: rgba(14, 165, 233, 0.08);
-    }
-
-    /* --- MASSIVE DEVICE RESPONSIVE LAYOUT CALIBRATIONS --- */
-    @media (max-width: 1024px) {
-        .neon-glass-concentric-card { grid-template-columns: 1fr; padding: 4rem 2.5rem; gap: 3rem; }
-        .live-pulse-arc { left: 50%; top: 100%; } /* Repositions waves downwards on mobile viewports */
-    }
-
-    @media (max-width: 600px) {
-        .quantum-magic-cta-envelope { padding: 0 1rem; margin: 3.5rem auto; }
-        .neon-glass-concentric-card { padding: 2.5rem 1.4rem; border-radius: 24px; }
-        .magic-cta-title { font-size: 2.1rem; letter-spacing: -1px; }
-        .magic-channel-strip { font-size: 0.9rem; width: 100%; }
-        .high-converting-whatsapp-btn, .magic-dark-toggle { width: 100%; justify-content: space-between; padding: 0.85rem 1.4rem; }
-    }
-
-    /* AUTOMATED PHYSICS KEYFRAMES MATRIX */
-    @keyframes activeRadarRing {
-        0% { transform: scale(1); opacity: 0.8; }
-        100% { transform: scale(2.5); opacity: 0; }
-    }
-    @keyframes waButtonPulse {
-        0% { transform: scale(1); opacity: 0.55; }
-        100% { transform: scale(1.08, 1.2); opacity: 0; }
-    }
-    @keyframes infiniteLiquidWave {
-        0% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.3; }
-        50% { opacity: 0.9; }
-        100% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.3; }
-    }
-</style>
 
 
 <!--footerrrrrrrrrrrrrr-->
+ <!-- KINETIC BRANDING FOOTER START -->
 <footer class="kinetic-branding-footer">
     
     <div class="footer-core-grid">
@@ -2860,24 +3335,32 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="footer-grid-col col-network-links">
             <span class="footer-micro-lbl">LIVE DIRECTORIES</span>
             <div class="footer-social-flex">
-                <a href="https://github.com/Elite05-Ur" target="_blank" class="footer-social-anchor">GitHub</a>
-                <a href="https://www.linkedin.com/in/omaan-jallane-45b4a331a/" target="_blank" class="footer-social-anchor">LinkedIn</a>
-                 
+                <a href="https://github.com/Elite05-Ur" target="_blank" class="footer-social-anchor">
+                    <span>GitHub</span>
+                    <svg class="anchor-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/omaan-jallane-45b4a331a/" target="_blank" class="footer-social-anchor">
+                    <span>LinkedIn</span>
+                    <svg class="anchor-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
             </div>
         </div>
 
         <div class="footer-grid-col col-system-meta">
             <span class="footer-micro-lbl">ENGINE STATUS</span>
             <div class="system-time-node">
-                <div class="time-active-blink"></div>
+                <span class="pulse-beacon">
+                    <span class="time-active-blink"></span>
+                </span>
                 <span class="time-stamp-val">© 2026 OMAAN. ALL RIGHTS RESERVED.</span>
             </div>
         </div>
 
     </div>
 
+    <!-- GIANT KINETIC TEXT WITH SHIMMER LIGHT ENGINE -->
     <div class="footer-kinetic-typography-shell">
-        <h1 class="giant-branding-text">OMAAN</h1>
+        <h1 class="giant-branding-text" data-text="OMAAN">OMAAN</h1>
     </div>
 
 </footer>
@@ -2890,7 +3373,7 @@ document.addEventListener('DOMContentLoaded', () => {
         padding: 5rem 2rem 1.5rem 2rem;
         display: flex;
         flex-direction: column;
-        gap: 6rem; /* High breathing distance before big text pops up */
+        gap: 5rem;
         font-family: 'Plus Jakarta Sans', sans-serif;
         position: relative;
         overflow: hidden;
@@ -2903,39 +3386,125 @@ document.addEventListener('DOMContentLoaded', () => {
         gap: 3.5rem;
         border-top: 1px solid rgba(17, 17, 17, 0.08);
         padding-top: 2.5rem;
+        position: relative;
+        z-index: 2;
     }
 
-    .footer-grid-col { display: flex; flex-direction: column; gap: 0.8rem; }
-    .footer-micro-lbl { font-size: 0.65rem; font-weight: 800; color: #0ea5e9; letter-spacing: 2px; text-transform: uppercase; }
+    .footer-grid-col { 
+        display: flex; 
+        flex-direction: column; 
+        gap: 0.9rem; 
+    }
     
-    .footer-brief-txt { font-size: 0.88rem; line-height: 1.6; color: #555; max-width: 320px; }
+    .footer-micro-lbl { 
+        font-size: 0.65rem; 
+        font-weight: 800; 
+        color: #0ea5e9; 
+        letter-spacing: 2px; 
+        text-transform: uppercase; 
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    .footer-micro-lbl::before {
+        content: '';
+        width: 4px;
+        height: 4px;
+        background: #0ea5e9;
+        border-radius: 50%;
+    }
+    
+    .footer-brief-txt { 
+        font-size: 0.9rem; 
+        line-height: 1.65; 
+        color: #444; 
+        max-width: 320px; 
+        font-weight: 500;
+    }
 
     /* Social Links Navigation Matrix */
-    .footer-social-flex { display: flex; flex-direction: column; gap: 0.4rem; }
+    .footer-social-flex { 
+        display: flex; 
+        flex-direction: column; 
+        gap: 0.6rem; 
+    }
     
     .footer-social-anchor {
         font-size: 0.88rem;
         font-weight: 700;
-        color: #111;
+        color: #111111;
         text-decoration: none;
         display: inline-flex;
         align-items: center;
+        gap: 0.4rem;
         width: max-content;
-        position: relative;
-        transition: color 0.25s ease, transform 0.25s ease;
+        padding: 0.4rem 0.8rem; 
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    /* Elegant line slider underline on hover */
-    .footer-social-anchor::after {
-        content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1.5px;
-        background: #111; transition: width 0.25s ease;
+
+    .anchor-arrow {
+        opacity: 0.4;
+        transition: transform 0.3s ease, opacity 0.3s ease;
     }
-    .footer-social-anchor:hover { color: #0ea5e9; transform: translateX(3px); }
-    .footer-social-anchor:hover::after { background: #0ea5e9; width: 100%; }
+
+    .footer-social-anchor:hover { 
+        color: #0ea5e9; 
+        background: rgba(14, 165, 233, 0.06);
+        border-color: rgba(14, 165, 233, 0.25);
+        transform: translateY(-2px) translateX(3px); 
+    }
+
+    .footer-social-anchor:hover .anchor-arrow {
+        opacity: 1;
+        transform: translate(2px, -2px);
+    }
 
     /* System Timestamp Indicators */
-    .system-time-node { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.2rem; }
-    .time-active-blink { width: 5px; height: 5px; background: #25D366; border-radius: 50%; }
-    .time-stamp-val { font-size: 0.8rem; font-weight: 700; color: #111; letter-spacing: 0.5px; }
+    .system-time-node { 
+        display: inline-flex; 
+        align-items: center; 
+        gap: 0.75rem; 
+        padding: 0.5rem 0.9rem;
+        background: rgba(17, 17, 17, 0.025);
+        border: 1px solid rgba(17, 17, 17, 0.06);
+        border-radius: 50px;
+        width: max-content;
+    }
+
+    .pulse-beacon {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 8px;
+        height: 8px;
+    }
+
+    .time-active-blink { 
+        width: 8px; 
+        height: 8px; 
+        background: #25D366; 
+        border-radius: 50%;
+        position: absolute;
+    }
+
+    .pulse-beacon::after {
+        content: '';
+        position: absolute;
+        inset: -2px;
+        background: #25D366;
+        border-radius: 50%;
+        opacity: 0.6;
+        animation: activePulse 2s infinite cubic-bezier(0, 0, 0.2, 1);
+    }
+
+    .time-stamp-val { 
+        font-size: 0.78rem; 
+        font-weight: 700; 
+        color: #111111; 
+        letter-spacing: 0.5px; 
+    }
 
     /* --- BOTTOM ROW: THE TRENDING GIANT TEXT CORE --- */
     .footer-kinetic-typography-shell {
@@ -2945,12 +3514,13 @@ document.addEventListener('DOMContentLoaded', () => {
         align-items: center;
         user-select: none;
         pointer-events: none;
-        padding-top: 1rem;
+        padding-top: 0.5rem;
+        position: relative;
     }
 
     .giant-branding-text {
         font-family: 'Syne', sans-serif;
-        font-size: clamp(4.5rem, 15vw, 13.5rem); /* Flawless scalable responsive screen tracker */
+        font-size: clamp(4.5rem, 16vw, 13.5rem);
         font-weight: 1000;
         text-transform: uppercase;
         letter-spacing: -4px;
@@ -2958,34 +3528,64 @@ document.addEventListener('DOMContentLoaded', () => {
         margin: 0;
         padding: 0;
         color: transparent;
-        /* Premium High-End High-Definition Outline Style */
-        -webkit-text-stroke: 1.5px rgba(17, 17, 17, 0.12);
-        transition: -webkit-text-stroke 0.4s ease, transform 0.4s ease;
-    }
-    
-    /* Interactive reactive movement when container gets focus/hover */
-    .kinetic-branding-footer:hover .giant-branding-text {
-        -webkit-text-stroke: 1.5px rgba(14, 165, 233, 0.25);
-        transform: scale(1.01);
+        position: relative;
+        -webkit-text-stroke: 1.5px rgba(17, 17, 17, 0.15);
+        transition: -webkit-text-stroke 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
     }
 
-    /* --- ULTRA CORE RESPONSIVE CALIBRATIONS --- */
+    /* Ambient Shimmer Wave inside Text Outline */
+    .giant-branding-text::after {
+        content: attr(data-text);
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(110deg, transparent 35%, rgba(14, 165, 233, 0.4) 50%, transparent 65%);
+        background-size: 200% 100%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: textShimmer 5s infinite linear;
+        pointer-events: none;
+    }
+    
+    /* Interactive Hover Energy Boost */
+    .kinetic-branding-footer:hover .giant-branding-text {
+        -webkit-text-stroke: 1.5px rgba(14, 165, 233, 0.45);
+        transform: scale(1.015) translateY(-2px);
+        filter: drop-shadow(0 15px 30px rgba(14, 165, 233, 0.12));
+    }
+
+    /* --- RESPONSIVE LAYOUT MATRIX --- */
     @media (max-width: 1024px) {
         .footer-core-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
         .col-system-meta { grid-column: span 2; }
     }
 
     @media (max-width: 768px) {
-        .kinetic-branding-footer { padding: 4rem 1.2rem 1rem 1.2rem; gap: 4rem; }
+        .kinetic-branding-footer { padding: 3.5rem 1.2rem 1rem 1.2rem; gap: 3.5rem; }
         .footer-core-grid { grid-template-columns: 1fr; gap: 2rem; }
         .col-system-meta { grid-column: span 1; }
         
+        .system-time-node {
+            width: 100%;
+            justify-content: center;
+        }
+
         .giant-branding-text {
             letter-spacing: -2px;
-            -webkit-text-stroke: 1px rgba(17, 17, 17, 0.15); /* Thinner stroke profile for sharp mobile rendering */
+            -webkit-text-stroke: 1.2px rgba(17, 17, 17, 0.2);
         }
     }
+
+    @keyframes activePulse {
+        0% { transform: scale(1); opacity: 0.8; }
+        100% { transform: scale(2.8); opacity: 0; }
+    }
+
+    @keyframes textShimmer {
+        0% { background-position: -200% 0; }
+        100% { background-position: 200% 0; }
+    }
 </style>
+<!-- KINETIC BRANDING FOOTER END -->
 
 <script src="./script.js"></script>
 </body>
