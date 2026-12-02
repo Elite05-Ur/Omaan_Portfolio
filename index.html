@@ -487,46 +487,65 @@
 </head>
 <body>
     
-     
+
      <!--loadingggggggg-->
 
-    <div class="oj-standalone-screen-loader" id="ojSkeletonPanel">
+     <div class="oj-standalone-screen-loader" id="ojSkeletonPanel">
     <div class="oj-standalone-sk-container">
         <div class="oj-standalone-sk-row">
+
             <div class="oj-standalone-sk-left">
                 <div class="oj-standalone-sk-item oj-sk-badge shimmer-fx"></div>
                 <div class="oj-standalone-sk-item oj-sk-h1 shimmer-fx"></div>
                 <div class="oj-standalone-sk-item oj-sk-h2 shimmer-fx"></div>
                 <div class="oj-standalone-sk-item oj-sk-p1 shimmer-fx"></div>
                 <div class="oj-standalone-sk-item oj-sk-p2 shimmer-fx"></div>
+
                 <div class="oj-standalone-sk-tags">
                     <div class="oj-standalone-sk-item oj-sk-tag shimmer-fx"></div>
                     <div class="oj-standalone-sk-item oj-sk-tag shimmer-fx"></div>
                     <div class="oj-standalone-sk-item oj-sk-tag shimmer-fx"></div>
                 </div>
+
                 <div class="oj-standalone-sk-item oj-sk-btn shimmer-fx"></div>
             </div>
+
             <div class="oj-standalone-sk-right">
                 <div class="oj-standalone-sk-item oj-sk-avatar shimmer-fx"></div>
             </div>
+
         </div>
     </div>
 </div>
 
+
 <style>
     .oj-standalone-screen-loader {
         position: fixed !important;
-        top: 0 !important;
-        left: 0 !important;
-        width: 100vw !important;
-        height: 100vh !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
         background: #f8fafd !important;
         z-index: 99999999 !important;
+
         display: flex !important;
         justify-content: center !important;
         align-items: center !important;
+
         box-sizing: border-box !important;
-        transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out !important;
+
+        opacity: 1;
+        visibility: visible;
+
+        transition:
+            opacity 0.25s ease,
+            visibility 0.25s ease !important;
+    }
+
+    .oj-standalone-screen-loader.oj-loader-hidden {
+        opacity: 0 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
     }
 
     .oj-standalone-sk-container {
@@ -543,35 +562,103 @@
         gap: 60px !important;
     }
 
-    .oj-standalone-sk-left { flex: 1.2 !important; }
-    .oj-standalone-sk-right { flex: 0.8 !important; display: flex !important; justify-content: center !important; }
+    .oj-standalone-sk-left {
+        flex: 1.2 !important;
+    }
+
+    .oj-standalone-sk-right {
+        flex: 0.8 !important;
+        display: flex !important;
+        justify-content: center !important;
+    }
 
     .shimmer-fx {
-        background: linear-gradient(90deg, #eef2f7 25%, #e2e8f0 50%, #eef2f7 75%) !important;
+        background: linear-gradient(
+            90deg,
+            #eef2f7 25%,
+            #e2e8f0 50%,
+            #eef2f7 75%
+        ) !important;
+
         background-size: 200% 100% !important;
         animation: ojStandaloneShm 1.5s infinite linear !important;
     }
 
-    @keyframes ojStandaloneShm { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    @keyframes ojStandaloneShm {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+    }
 
-    .oj-sk-badge { width: 160px !important; height: 26px !important; border-radius: 4px !important; margin-bottom: 20px !important; }
-    .oj-sk-h1 { height: 48px !important; border-radius: 6px !important; margin-bottom: 12px !important; width: 80% !important; }
-    .oj-sk-h2 { height: 48px !important; border-radius: 6px !important; margin-bottom: 20px !important; width: 55% !important; }
-    .oj-sk-p1 { height: 14px !important; border-radius: 4px !important; margin-top: 20px !important; margin-bottom: 8px !important; width: 90% !important; }
-    .oj-sk-p2 { height: 14px !important; border-radius: 4px !important; margin-bottom: 20px !important; width: 70% !important; }
-    .oj-standalone-sk-tags { display: flex !important; gap: 8px !important; margin: 24px 0 !important; }
-    .oj-sk-tag { width: 85px !important; height: 28px !important; border-radius: 15px !important; }
-    .oj-sk-btn { width: 200px !important; height: 50px !important; border-radius: 30px !important; }
-    .oj-sk-avatar { width: 320px !important; height: 320px !important; border-radius: 8px !important; }
+    .oj-sk-badge {
+        width: 160px !important;
+        height: 26px !important;
+        border-radius: 4px !important;
+        margin-bottom: 20px !important;
+    }
+
+    .oj-sk-h1 {
+        height: 48px !important;
+        border-radius: 6px !important;
+        margin-bottom: 12px !important;
+        width: 80% !important;
+    }
+
+    .oj-sk-h2 {
+        height: 48px !important;
+        border-radius: 6px !important;
+        margin-bottom: 20px !important;
+        width: 55% !important;
+    }
+
+    .oj-sk-p1 {
+        height: 14px !important;
+        border-radius: 4px !important;
+        margin-top: 20px !important;
+        margin-bottom: 8px !important;
+        width: 90% !important;
+    }
+
+    .oj-sk-p2 {
+        height: 14px !important;
+        border-radius: 4px !important;
+        margin-bottom: 20px !important;
+        width: 70% !important;
+    }
+
+    .oj-standalone-sk-tags {
+        display: flex !important;
+        gap: 8px !important;
+        margin: 24px 0 !important;
+    }
+
+    .oj-sk-tag {
+        width: 85px !important;
+        height: 28px !important;
+        border-radius: 15px !important;
+    }
+
+    .oj-sk-btn {
+        width: 200px !important;
+        height: 50px !important;
+        border-radius: 30px !important;
+    }
+
+    .oj-sk-avatar {
+        width: 320px !important;
+        height: 320px !important;
+        border-radius: 8px !important;
+    }
 
     @media (max-width: 768px) {
+
         .oj-standalone-sk-row {
             flex-direction: column-reverse !important;
             text-align: center !important;
             gap: 40px !important;
         }
 
-        .oj-standalone-sk-left, .oj-standalone-sk-right {
+        .oj-standalone-sk-left,
+        .oj-standalone-sk-right {
             flex: none !important;
             width: 100% !important;
             display: flex !important;
@@ -580,38 +667,72 @@
             justify-content: center !important;
         }
 
-        .oj-sk-h1, .oj-sk-h2 { margin: 10px auto !important; }
-        .oj-sk-h1 { width: 85% !important; }
-        .oj-sk-h2 { width: 65% !important; }
-        .oj-standalone-sk-tags { justify-content: center !important; }
-        .oj-sk-avatar { max-width: 240px !important; height: 240px !important; }
+        .oj-sk-h1,
+        .oj-sk-h2 {
+            margin: 10px auto !important;
+        }
+
+        .oj-sk-h1 {
+            width: 85% !important;
+        }
+
+        .oj-sk-h2 {
+            width: 65% !important;
+        }
+
+        .oj-standalone-sk-tags {
+            justify-content: center !important;
+        }
+
+        .oj-sk-avatar {
+            max-width: 240px !important;
+            height: 240px !important;
+        }
     }
 </style>
 
+
 <script>
-document.addEventListener('DOMContentLoaded', () => {
+(function () {
+
     const mainLoader = document.getElementById('ojSkeletonPanel');
-    const targetImg = document.getElementById('ojHeroPhotoNode');
 
-    const hideLoader = () => {
-        if (mainLoader) {
-            mainLoader.style.opacity = '0';
-            setTimeout(() => { 
-                mainLoader.style.display = 'none'; 
-                mainLoader.style.visibility = 'hidden';
-            }, 500);
-        }
-    };
+    if (!mainLoader) return;
 
-    if (targetImg && targetImg.complete) {
-        hideLoader();
-    } else if (targetImg) {
-        targetImg.addEventListener('load', hideLoader);
-        targetImg.addEventListener('error', hideLoader);
-    } else {
-        setTimeout(hideLoader, 1500);
+    let loaderRemoved = false;
+
+    function hideLoader() {
+
+        if (loaderRemoved) return;
+
+        loaderRemoved = true;
+
+        mainLoader.classList.add('oj-loader-hidden');
+
+        mainLoader.addEventListener('transitionend', function (event) {
+
+            if (event.propertyName === 'opacity') {
+                mainLoader.remove();
+            }
+
+        }, { once: true });
+
+        // Fallback in case transitionend doesn't fire
+        setTimeout(() => {
+            if (mainLoader.isConnected) {
+                mainLoader.remove();
+            }
+        }, 350);
     }
-});
+
+    // Wait until the complete page and its dependent resources are loaded
+    if (document.readyState === 'complete') {
+        hideLoader();
+    } else {
+        window.addEventListener('load', hideLoader, { once: true });
+    }
+
+})();
 </script>
 <!--mouseeeeeeeee-->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -751,18 +872,18 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="mesh-blob blob-sky"></div>
     <div class="mesh-blob blob-peach"></div>
 </div>
-
+<!-- NAVBARRR -->
 <nav class="navbar">
     <div class="nav-container">
         <div class="logo">OMAAN<span>.</span></div>
         <div class="nav-links" style="display: flex; align-items: center; gap: 1.2rem; font-family: 'Plus Jakarta Sans', sans-serif;">
             <div class="nav-metric-badge" style="display: inline-flex; align-items: center; gap: 6px; background: rgba(14, 165, 233, 0.08); border: 1px solid rgba(14, 165, 233, 0.25); padding: 5px 12px; border-radius: 0px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);">
-                <span style="font-size: 0.72rem; font-weight: 900; color: #0ea5e9; letter-spacing: 0.5px;">2+ YEARS OF EXPERIENCE</span>
+                <span style="font-size: 0.72rem; font-weight: 900; color: #0ea5e9; letter-spacing: 0.5px;">1 YEARS OF EXPERIENCE</span>
             </div>
 
             <div class="status-badge-desktop" style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.4); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.5); padding: 5px 12px; border-radius: 0px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);">
                 <span class="pulse-dot" style="width: 7px; height: 7px; background: #25D366; display: inline-block; box-shadow: 0 0 10px #25D366; animation: statusBlink 2s infinite ease-in-out;"></span>
-                <span style="font-size: 0.68rem; font-weight: 800; color: #111111; letter-spacing: 0.3px; text-transform: uppercase;">Active / Remote</span>
+                <span style="font-size: 0.68rem; font-weight: 800; color: #111111; letter-spacing: 0.3px; text-transform: uppercase;">On-Site / Remote</span>
             </div>
         </div>
         <div class="liquid-border-container">
@@ -771,11 +892,131 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
 </nav>
 
+<style>
+/* Smooth liquid absorption */
+.navbar,
+.navbar .nav-container {
+    transition:
+        background 0.65s cubic-bezier(.22, 1, .36, 1),
+        backdrop-filter 0.65s ease,
+        min-height 0.65s cubic-bezier(.22, 1, .36, 1),
+        padding 0.65s cubic-bezier(.22, 1, .36, 1);
+}
+
+.navbar .logo,
+.navbar .nav-links {
+    transform-origin: center;
+    transition:
+        transform 0.85s cubic-bezier(.16, 1, .3, 1),
+        opacity 0.55s ease,
+        filter 0.65s ease;
+    will-change: transform, opacity, filter;
+}
+
+.navbar .liquid-border-container {
+    position: relative;
+    z-index: 5;
+    transition: transform 0.65s cubic-bezier(.16, 1, .3, 1);
+}
+
+/* Collapsed navbar */
+.navbar.oj-absorbed .logo,
+.navbar.oj-absorbed .nav-links {
+    opacity: 0;
+    filter: blur(9px);
+    pointer-events: none;
+}
+
+.navbar.oj-absorbed .nav-container {
+    justify-content: flex-end;
+}
+
+.navbar.oj-absorbed {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+/* Keep Hire Me button visible */
+.navbar .btn-premium {
+    position: relative;
+    z-index: 10;
+}
+</style>
+
+<script>
+(() => {
+    const navbar = document.querySelector('.navbar');
+    if (!navbar) return;
+
+    const logo = navbar.querySelector('.logo');
+    const links = navbar.querySelector('.nav-links');
+    const hireButton = navbar.querySelector('.liquid-border-container');
+
+    if (!logo || !links || !hireButton) return;
+
+    let collapsed = false;
+    let ticking = false;
+
+    function absorbElement(element, target) {
+        const from = element.getBoundingClientRect();
+        const to = target.getBoundingClientRect();
+
+        const x = to.left + to.width / 2 - (from.left + from.width / 2);
+        const y = to.top + to.height / 2 - (from.top + from.height / 2);
+
+        element.style.transform =
+            `translate(${x}px, ${y}px) scale(0.08)`;
+    }
+
+    function expandElement(element) {
+        element.style.transform = 'translate(0, 0) scale(1)';
+    }
+
+    function updateNavbar() {
+        const shouldCollapse = window.scrollY > 80;
+
+        if (shouldCollapse === collapsed) return;
+        collapsed = shouldCollapse;
+
+        if (shouldCollapse) {
+            // Move everything towards Hire Me
+            absorbElement(logo, hireButton);
+            absorbElement(links, hireButton);
+
+            navbar.classList.add('oj-absorbed');
+        } else {
+            // Restore everything smoothly
+            navbar.classList.remove('oj-absorbed');
+
+            requestAnimationFrame(() => {
+                expandElement(logo);
+                expandElement(links);
+            });
+        }
+    }
+
+    window.addEventListener('scroll', () => {
+        if (ticking) return;
+
+        ticking = true;
+
+        requestAnimationFrame(() => {
+            updateNavbar();
+            ticking = false;
+        });
+    }, { passive: true });
+})();
+</script>
+
+
 <section class="hero-section">
     <div class="hero-grid">
         
         <div class="hero-left">
-            <div class="mini-badge">Full-Stack Architecture</div>
+            <div class="mini-badge">Full-Stack Architecture & DevOps</div>
             <h1 class="main-title-block">
                 I'm Omaan Jallane<br>
                 <span class="typewriter-rigid-box">
@@ -789,35 +1030,55 @@ document.addEventListener('DOMContentLoaded', () => {
             </p>
 
             <div class="stack-row-wrapper">
-                <h3 class="stack-row-title">Core Weaponry</h3>
-                <div class="stack-flex">
-                    <span class="stack-tag">Node.js</span>
-                    <span class="stack-tag">JavaScript (ES6+)</span>
-                    <span class="stack-tag">React / Next.js</span>
-                    <span class="stack-tag">MongoDB </span>
-                    <span class="stack-tag">HTML5 / CSS3</span>
-                    <span class="stack-tag">Express.js</span>
-                    <span class="stack-tag">Bootstrap</span>
-                    <span class="stack-tag">JWT & Cookies</span>
-                    <span class="stack-tag">Multer & ImageKit</span>
-                    <span class="stack-tag">Git / GitHub</span>
-                    <span class="stack-tag">Linux</span>
-                    <span class="stack-tag">Docker / DevOps</span>
-                </div>
-            </div>
+    <h3 class="stack-row-title">Core Weaponry</h3>
+    <div class="stack-flex">
+        <span class="stack-tag stack-tag--primary">React.js</span>
+        <span class="stack-tag stack-tag--primary">Next.js</span>
+        <span class="stack-tag stack-tag--primary">Node.js</span>
+        <span class="stack-tag stack-tag--primary">Express.js</span>
+        <span class="stack-tag stack-tag--primary">MongoDB &amp; Mongoose</span>
+        <span class="stack-tag">JavaScript (ES6+)</span>
+        <span class="stack-tag">REST APIs &amp; JWT Auth</span>
+        <span class="stack-tag">MySQL</span>
+        <span class="stack-tag">Socket.io</span>
+        <span class="stack-tag">HTML5 / CSS3 &amp; Bootstrap</span>
+        <span class="stack-tag">Multer &amp; ImageKit</span>
+        <span class="stack-tag">Git / GitHub</span>
+        <span class="stack-tag">Docker &amp; Linux WSL</span>
+        <span class="stack-tag">Vercel &amp; Render</span>
+        <span class="stack-tag">Figma UI/UX</span>
+    </div>
+</div>
 
-            <div class="oj-main-hero-wrapper-zone" id="oj-hero-trigger-detector">
-    <!-- Image Download Fix: Direct image path setup -->
-    <a href="./image/OMAAN junior _Full Stack.jpg" download="OMAAN junior _Full Stack.jpg" class="oj-hero-download-btn-core">
+             
+<div class="oj-main-hero-wrapper-zone" id="oj-hero-trigger-detector">
+
+    <a href="/image/Omaan_Jallane_Resume.pdf"
+   download="Omaan_Jallane_Resume.pdf"
+   class="oj-hero-download-btn-core">
+
         <span class="oj-hydraulic-progress-bar"></span>
+
         <span class="oj-hero-btn-text-mesh">
             DOWNLOAD CV
-            <svg class="oj-hero-arrow-vector" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 15V3M12 15L8 11M12 15L16 11M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <svg class="oj-hero-arrow-vector"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <path d="M12 15V3M12 15L8 11M12 15L16 11M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.0391 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
             </svg>
         </span>
+
     </a>
+
 </div>
+
         </div>
 
         <div class="hero-right">
@@ -829,7 +1090,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             <div class="frame-visual-box">
                 <div class="img-mask-layer">
-                    <img src="./image/omaan.webp" alt="Omaan Jallane" class="portrait-img">
+                    <img src="./image/omaan.jpeg" alt="Omaan Jallane" class="portrait-img">
                 </div>
             </div>
         </div>
@@ -837,22 +1098,41 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
 </section>
 
+ 
 <div class="oj-isolated-sticky-sidebar-dock">
-    <a href="./image/OMAAN junior _Full Stack.jpg" download="OMAAN junior _Full Stack.jpg" class="oj-cyber-node-capsule oj-cv-node-modifier" id="oj-sticky-cv-fab" title="Download CV">
+
+    <!-- CV DOWNLOAD BUTTON -->
+    <a href="/image/Omaan_Jallane_Resume.pdf"
+       download="Omaan_Jallane_Resume.pdf"
+       class="oj-cyber-node-capsule oj-cv-node-modifier"
+       id="oj-sticky-cv-fab"
+       title="Download CV">
+
         <div class="oj-node-pulse-mesh"></div>
+
         <svg class="oj-node-svg-lock" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M12 15V3M12 15L8 11M12 15L16 11M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
+
     </a>
 
-    <a href="https://wa.me/923265167490" target="_blank" class="oj-cyber-node-capsule oj-whatsapp-node-modifier" title="Chat on WhatsApp">
+    <!-- WHATSAPP BUTTON (UNCHANGED) -->
+    <a href="https://wa.me/923265167490"
+       target="_blank"
+       class="oj-cyber-node-capsule oj-whatsapp-node-modifier"
+       title="Chat on WhatsApp">
+
         <div class="oj-whatsapp-radar-ping"></div>
         <div class="oj-whatsapp-radar-ping oj-delayed-ping"></div>
+
         <svg class="oj-node-svg-lock oj-green-neon-glow" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
             <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-8.884 9.888-8.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.454 5.709 1.455h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
         </svg>
+
     </a>
+
 </div>
+
 
 <style>
     /* --- SYSTEM BACKGROUND & CANVAS ATMOSPHERE --- */
@@ -1916,13 +2196,14 @@ font-weight: 900;
         <div class="bento-project-card card-size-standard preset-visible">
             <div class="project-image-canvas">
                 <div class="canvas-overlay-shimmer"></div>
-                <img src="./image/spotify.png" alt="HM Aesthetics">
+                <img src="./image/pos.png" alt="HM Aesthetics">
             </div>
             <div class="project-meta-content">
-                <div class="project-tag-pill">Practice Project</div>
-                <h3 class="project-card-title">SPOTIFY</h3>
-                <p class="project-card-desc">Built a backend-focused music streaming platform featuring dual-role access (User and Artist) with secure song upload functionality, playlist management, and optimized audio streaming workflows.</p>
-                <a href="https://github.com/Elite05-Ur/Spotify-Backend" target="_blank" class="project-action-anchor">
+                <div class="project-tag-pill">Business Management</div>
+                <h3 class="project-card-title"> Retail POS and Inventory System</h3>
+                <p class="project-card-desc">                    Retail management system designed to manage products, inventory, sales, billing, and business transactions.
+</p>
+                <a href="https://github.com/Elite05-Ur/Interprise-POS" target="_blank" class="project-action-anchor">
                     <span>CODE ON GITHUB</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
                 </a>
@@ -1938,7 +2219,11 @@ font-weight: 900;
                 <div class="project-tag-pill">FULL STACK APPLICATION</div>
                 <h3 class="project-card-title">Hospital Management System</h3>
                 <p class="project-card-desc">Developed a low-latency medical platform featuring role-based access control (Admin, Doctor, Patient) and streamlined appointment booking workflows to optimize healthcare data accessibility.</p>
-                <a href="https://hms-cms-frontend.onrender.com/login" target="_blank" class="project-action-anchor">
+                <a href="https://github.com/Elite05-Ur/Interprise-POS" target="_blank" class="project-action-anchor">
+                    <span>Code on Github</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+                <a href="https://hms-light.vercel.app/login" target="_blank" class="project-action-anchor">
                     <span>Launch Station</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
                 </a>
@@ -2996,7 +3281,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="linkedin-card-body">
                 <h3 class="linkedin-user-fullname">OMAAN JALLANE</h3>
                 <p class="linkedin-user-headline">
-                    Full-Stack Web Developer | React.js • Node.js • UI/UX | Linux Enthusiast | Evolving with DevOps (Docker, CI/CD) & Cloud
+                    Full-Stack Engineer || DevOps (Docker, CI/CD, Jenkins) || MERN || UI/UX || Linux || AWS || ORACLE
                 </p>
                 
                 <!-- Location & Connections Meta -->
@@ -3037,7 +3322,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                     <div class="github-title-meta">
                         <h3 class="github-handle">@Elite05-Ur</h3>
-                        <span class="github-role-badge">Full-Stack Engineer</span>
+                        <span class="github-role-badge">Full-Stack & DevOps Engineer</span>
                     </div>
                 </div>
                 <div class="github-brand-icon">
@@ -3048,11 +3333,11 @@ document.addEventListener('DOMContentLoaded', () => {
             <!-- GitHub Metrics Row -->
             <div class="github-stats-row">
                 <div class="stat-pill">
-                    <span class="stat-num">44+</span>
+                    <span class="stat-num">53+</span>
                     <span class="stat-label">Repositories</span>
                 </div>
                 <div class="stat-pill">
-                    <span class="stat-num">65+</span>
+                    <span class="stat-num">156+</span>
                     <span class="stat-label">Commits / Yr</span>
                 </div>
                 <div class="stat-pill">
